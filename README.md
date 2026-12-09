@@ -96,6 +96,10 @@ The author wants to be clear about what this tool is and is not.
 
 **It is not** a regulatory compliance scanner, a substitute for ETSI EN 319 411-2 conformity assessment, a real revocation checker, or a substitute for the EU's live Trust List. The paper's contribution is the analytical framework (STRIDE threat model, OCSP privacy model, eight-pillar mitigation framework, three evaluation matrices); the demo's contribution is to make the *entry point* of that framework tangible and inspectable.
 
+### Offline fallback
+
+crt.sh is frequently slow or returns HTTP 502. If a live lookup fails or takes longer than 25 seconds, the page falls back to a cached snapshot of the same crt.sh JSON for the demo banks, embedded in `index.html`, and says so on screen along with the capture date. The snapshot is deduplicated, and each certificate's SAN list is trimmed to the 13 names the page can display. Certificate IDs still link to the live crt.sh entries. Live data is always tried first.
+
 ---
 
 ## File contents
